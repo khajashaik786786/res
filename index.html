@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khaja Mohiddeen – Interview-Ready Project Code</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --panel: #0f1420;
+    --border: #1e2a40;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --text: #c9d1e0;
+    --dim: #6b7a99;
+    --code-bg: #070b12;
+    --tab-active: #00d4ff;
+    --kw: #c084fc;
+    --ty: #67e8f9;
+    --fn: #86efac;
+    --str: #fde68a;
+    --cm: #64748b;
+    --num: #fb923c;
+    --pp: #f472b6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(0,212,255,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(124,58,237,0.04) 0%, transparent 60%);
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 2.5rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 1.5rem;
+    background: linear-gradient(90deg, rgba(0,212,255,0.05) 0%, transparent 60%);
+  }
+  .chip-icon {
+    width: 56px; height: 56px; flex-shrink: 0;
+    background: linear-gradient(135deg, #00d4ff22, #7c3aed22);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+  }
+  .header-text h1 { font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+  .header-text p { font-size: 0.82rem; color: var(--dim); margin-top: 0.3rem; letter-spacing: 1px; text-transform: uppercase; }
+  .badge-row { display: flex; gap: 0.6rem; margin-top: 0.7rem; flex-wrap: wrap; }
+  .badge { font-size: 0.68rem; padding: 0.2rem 0.7rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.5px; }
+  .b1 { background: rgba(0,212,255,0.12); color: var(--accent); border: 1px solid rgba(0,212,255,0.3); }
+  .b2 { background: rgba(124,58,237,0.12); color: #c084fc; border: 1px solid rgba(124,58,237,0.3); }
+  .b3 { background: rgba(16,185,129,0.12); color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); }
+  .b4 { background: rgba(245,158,11,0.12); color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); }
+
+  /* ── PROJECT TABS ── */
+  .proj-nav {
+    display: flex; gap: 0; overflow-x: auto;
+    background: var(--panel);
+    border-bottom: 2px solid var(--border);
+    padding: 0 1rem;
+    scrollbar-width: none;
+  }
+  .proj-nav::-webkit-scrollbar { display: none; }
+  .proj-tab {
+    padding: 1rem 1.4rem; font-size: 0.78rem; font-weight: 600;
+    color: var(--dim); cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; margin-bottom: -2px;
+    transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;
+    letter-spacing: 0.3px;
+  }
+  .proj-tab:hover { color: var(--text); }
+  .proj-tab.active { color: #fff; border-bottom-color: var(--accent); }
+  .proj-tab .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .p1 .dot { background: var(--accent); }
+  .p2 .dot { background: #c084fc; }
+  .p3 .dot { background: var(--accent3); }
+  .p4 .dot { background: var(--accent4); }
+
+  /* ── LAYOUT ── */
+  .main { display: flex; height: calc(100vh - 160px); overflow: hidden; }
+  .sidebar {
+    width: 220px; flex-shrink: 0;
+    background: var(--panel); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 1rem 0;
+    scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  .sidebar-section { padding: 0.4rem 0; }
+  .sidebar-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); padding: 0.4rem 1.2rem; margin-top: 0.6rem; }
+  .sidebar-item {
+    padding: 0.5rem 1.2rem; font-size: 0.77rem; cursor: pointer;
+    color: var(--dim); transition: all 0.15s; display: flex; align-items: center; gap: 0.6rem;
+    border-left: 2px solid transparent; margin-left: -1px;
+  }
+  .sidebar-item:hover { color: var(--text); background: rgba(255,255,255,0.02); }
+  .sidebar-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(0,212,255,0.04); }
+  .sidebar-item .icon { font-size: 0.85rem; }
+
+  /* ── CONTENT ── */
+  .content { flex: 1; overflow-y: auto; padding: 2rem; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── OVERVIEW CARD ── */
+  .overview-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+    border-top: 3px solid var(--accent);
+  }
+  .overview-card h2 { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+  .overview-card .meta { font-size: 0.75rem; color: var(--dim); margin-bottom: 1rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .meta-item { display: flex; align-items: center; gap: 0.3rem; }
+  .overview-card p { font-size: 0.85rem; color: var(--text); line-height: 1.7; }
+  .overview-card ul { margin: 0.8rem 0 0 1.2rem; }
+  .overview-card li { font-size: 0.83rem; color: var(--text); line-height: 1.8; }
+  .overview-card li::marker { color: var(--accent); }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 1.5rem; overflow: hidden;
+  }
+  .code-header {
+    padding: 0.6rem 1rem; background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .code-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+  .code-lang { font-size: 0.62rem; color: var(--dim); background: rgba(255,255,255,0.04); padding: 0.1rem 0.5rem; border-radius: 4px; }
+  .copy-btn {
+    font-size: 0.65rem; color: var(--dim); background: transparent; border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem; border-radius: 4px; cursor: pointer; font-family: 'JetBrains Mono', monospace;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  pre {
+    padding: 1.2rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.73rem; line-height: 1.75; scrollbar-width: thin;
+  }
+  /* Syntax colors */
+  .kw { color: var(--kw); font-weight: 700; }
+  .ty { color: var(--ty); }
+  .fn { color: var(--fn); }
+  .str { color: var(--str); }
+  .cm { color: var(--cm); font-style: italic; }
+  .num { color: var(--num); }
+  .pp { color: var(--pp); }
+
+  /* ── CONCEPT BOX ── */
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  @media (max-width: 700px) { .concept-grid { grid-template-columns: 1fr; } }
+  .concept-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+  }
+  .concept-card h4 { font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .concept-card p { font-size: 0.78rem; color: var(--text); line-height: 1.65; }
+
+  /* ── INTERVIEW Q&A ── */
+  .qa-list { margin-bottom: 1.5rem; }
+  .qa-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.6rem; overflow: hidden; }
+  .qa-q {
+    padding: 0.8rem 1rem; background: rgba(255,255,255,0.02); cursor: pointer;
+    font-size: 0.8rem; font-weight: 600; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .qa-q:hover { color: #fff; }
+  .qa-q::after { content: '▾'; color: var(--dim); flex-shrink: 0; }
+  .qa-a { padding: 0.8rem 1rem; font-size: 0.78rem; color: var(--dim); line-height: 1.7; display: none; border-top: 1px solid var(--border); background: var(--code-bg); }
+  .qa-item.open .qa-a { display: block; }
+  .qa-item.open .qa-q::after { content: '▴'; }
+
+  h3.section-title {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--dim); margin-bottom: 1rem; padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* color variants for project tabs */
+  .proj-tab.active.p1 { border-bottom-color: var(--accent); }
+  .proj-tab.active.p2 { border-bottom-color: #c084fc; }
+  .proj-tab.active.p3 { border-bottom-color: var(--accent3); }
+  .proj-tab.active.p4 { border-bottom-color: var(--accent4); }
+
+  .tag { display: inline-block; font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 4px; margin-right: 0.3rem; font-family: 'JetBrains Mono', monospace; }
+  .tag-blue { background: rgba(0,212,255,0.1); color: var(--accent); }
+  .tag-purple { background: rgba(192,132,252,0.1); color: #c084fc; }
+  .tag-green { background: rgba(16,185,129,0.1); color: var(--accent3); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="chip-icon">⬡</div>
+  <div class="header-text">
+    <h1>Khaja Mohiddeen — Interview Reference</h1>
+    <p>ASIC Verification Engineer · 4+ Years · SystemVerilog / UVM</p>
+    <div class="badge-row">
+      <span class="badge b1">SystemVerilog</span>
+      <span class="badge b2">UVM</span>
+      <span class="badge b1">AXI/AHB/APB</span>
+      <span class="badge b3">GDMA</span>
+      <span class="badge b4">QSPI · PLL · Boot Seq</span>
+    </div>
+  </div>
+</header>
+
+<nav class="proj-nav">
+  <div class="proj-tab p1 active" onclick="switchProject(0)"><span class="dot"></span> Boot Sequence</div>
+  <div class="proj-tab p2" onclick="switchProject(1)"><span class="dot"></span> QSPI Verification</div>
+  <div class="proj-tab p3" onclick="switchProject(2)"><span class="dot"></span> GDMA Verification</div>
+  <div class="proj-tab p4" onclick="switchProject(3)"><span class="dot"></span> SoC PLL &amp; Clocks</div>
+</nav>
+
+<div class="main">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <!-- populated by JS -->
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content" id="content">
+
+    <!-- ═══════════════════════════════════════════════════════
+         PROJECT 1 : PROCESSOR BOOT SEQUENCE VERIFICATION
+    ═══════════════════════════════════════════════════════ -->
+    <div id="p0" class="section active">
+
+      <div id="p0-overview" class="section-pane active">
+        <div class="overview-card">
+          <h2>🚀 Processor Boot Sequence Verification</h2>
+          <div class="meta">
+            <span class="meta-item">🏢 Alif Semiconductors</span>
+            <span class="meta-item">🎯 SOC Bring-up</span>
+            <span class="meta-item">🧠 Cortex-A32 / ARM</span>
+          </div>
+          <p>The boot sequence is the very first code executed when power is applied. It initialises the processor, clocks, memories, and hands control to the OS loader. Verifying this is critical — any bug here bricks the chip.</p>
+          <ul>
+            <li>Primary Boot ROM stored in on-chip ROM is fetched by CPU on reset vector.</li>
+            <li>ROM code initialises PLL/clocks, locates secondary bootloader in QSPI Flash.</li>
+            <li>GDMA copies secondary boot binary from Flash → SRAM.</li>
+            <li>CPU jumps to SRAM, executes secondary boot, loads OS.</li>
+          </ul>
+        </div>
+        <div class="concept-grid">
+          <div class="concept-card"><h4>Reset Vector</h4><p>On reset, ARM fetches the first instruction from address 0x00000000 (or remapped ROM). Verification checks the correct instruction appears and no bus errors occur.</p></div>
+          <div class="concept-card"><h4>Primary vs Secondary Boot</h4><p>Primary boot = ROM code (immutable). Secondary boot = code in Flash copied to fast SRAM. Two-stage model allows field upgrades of secondary boot.</p></div>
+          <div class="concept-card"><h4>PLL Bring-up</h4><p>Before running at high frequency, the PLL must lock. Verification checks lock time, frequency accuracy, and that all IP clocks are gated on only after lock.</p></div>
+          <div class="concept-card"><h4>GDMA Role</h4><p>CPU programs GDMA to do the Flash→SRAM copy autonomously, freeing the CPU. Verification checks correct addressing, byte count, and data integrity.</p></div>
+        </div>
+      </div>
+
+      <div id="p0-env" class="section-pane" style="display:none">
+        <h3 class="section-title">UVM Testbench Environment</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">boot_env.sv — Top-level UVM Environment</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm">// ============================================================
+// Boot Sequence UVM Environment
+// Contains: AHB agent (CPU bus), ROM agent, GDMA agent
+// ============================================================</span>
+<span class="pp">`include "uvm_macros.svh"</span>
+<span class="kw">import</span> uvm_pkg::*;
+
+<span class="kw">class</span> <span class="ty">boot_env</span> <span class="kw">extends</span> <span class="ty">uvm_env</span>;
+  <span class="pp">`uvm_component_utils(boot_env)</span>
+
+  <span class="cm">// Sub-components</span>
+  <span class="ty">ahb_agent</span>    ahb_agt;      <span class="cm">// CPU-side AHB bus agent</span>
+  <span class="ty">rom_agent</span>    rom_agt;      <span class="cm">// Boot ROM monitor</span>
+  <span class="ty">gdma_agent</span>   gdma_agt;     <span class="cm">// GDMA control agent</span>
+  <span class="ty">boot_scoreboard</span> sb;        <span class="cm">// Checks boot correctness</span>
+  <span class="ty">boot_coverage</span>   cov;       <span class="cm">// Functional coverage</span>
+
+  <span class="kw">function new</span>(string name, <span class="ty">uvm_component</span> parent);
+    <span class="kw">super</span>.new(name, parent);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">build_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="kw">super</span>.build_phase(phase);
+    ahb_agt  = <span class="ty">ahb_agent</span>::<span class="fn">type_id::create</span>("ahb_agt", this);
+    rom_agt  = <span class="ty">rom_agent</span>::<span class="fn">type_id::create</span>("rom_agt", this);
+    gdma_agt = <span class="ty">gdma_agent</span>::<span class="fn">type_id::create</span>("gdma_agt", this);
+    sb       = <span class="ty">boot_scoreboard</span>::<span class="fn">type_id::create</span>("sb", this);
+    cov      = <span class="ty">boot_coverage</span>::<span class="fn">type_id::create</span>("cov", this);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">connect_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="cm">// Connect monitor analysis ports → scoreboard</span>
+    ahb_agt.monitor.ap.connect(sb.ahb_exp_port);
+    rom_agt.monitor.ap.connect(sb.rom_exp_port);
+    gdma_agt.monitor.ap.connect(sb.gdma_exp_port);
+    <span class="cm">// Connect monitors → coverage collector</span>
+    ahb_agt.monitor.ap.connect(cov.ahb_port);
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">boot_scoreboard.sv — Scoreboard</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">class</span> <span class="ty">boot_scoreboard</span> <span class="kw">extends</span> <span class="ty">uvm_scoreboard</span>;
+  <span class="pp">`uvm_component_utils(boot_scoreboard)</span>
+
+  <span class="cm">// Analysis FIFOs for each monitor</span>
+  <span class="ty">uvm_tlm_analysis_fifo</span> #(<span class="ty">ahb_seq_item</span>)  ahb_fifo;
+  <span class="ty">uvm_tlm_analysis_fifo</span> #(<span class="ty">rom_seq_item</span>)  rom_fifo;
+  <span class="ty">uvm_tlm_analysis_fifo</span> #(<span class="ty">gdma_seq_item</span>) gdma_fifo;
+
+  <span class="cm">// Export ports</span>
+  <span class="ty">uvm_analysis_export</span> #(<span class="ty">ahb_seq_item</span>)  ahb_exp_port;
+  <span class="ty">uvm_analysis_export</span> #(<span class="ty">rom_seq_item</span>)  rom_exp_port;
+  <span class="ty">uvm_analysis_export</span> #(<span class="ty">gdma_seq_item</span>) gdma_exp_port;
+
+  <span class="cm">// Reference model state</span>
+  <span class="kw">logic</span> [<span class="num">31</span>:<span class="num">0</span>] sram_model[<span class="num">0</span>:<span class="num">16383</span>]; <span class="cm">// 64KB SRAM reference</span>
+  bit boot_rom_done, gdma_done, pll_locked;
+
+  <span class="kw">function new</span>(string name, <span class="ty">uvm_component</span> parent);
+    <span class="kw">super</span>.new(name, parent);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">build_phase</span>(<span class="ty">uvm_phase</span> phase);
+    ahb_fifo  = <span class="kw">new</span>("ahb_fifo",  this);
+    rom_fifo  = <span class="kw">new</span>("rom_fifo",  this);
+    gdma_fifo = <span class="kw">new</span>("gdma_fifo", this);
+    ahb_exp_port  = <span class="kw">new</span>("ahb_exp_port",  this);
+    rom_exp_port  = <span class="kw">new</span>("rom_exp_port",  this);
+    gdma_exp_port = <span class="kw">new</span>("gdma_exp_port", this);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">connect_phase</span>(<span class="ty">uvm_phase</span> phase);
+    ahb_exp_port.connect(ahb_fifo.analysis_export);
+    rom_exp_port.connect(rom_fifo.analysis_export);
+    gdma_exp_port.connect(gdma_fifo.analysis_export);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="ty">ahb_seq_item</span>  ahb_item;
+    <span class="ty">gdma_seq_item</span> gdma_item;
+    <span class="kw">fork</span>
+      <span class="fn">check_rom_access</span>();
+      <span class="fn">check_gdma_transfer</span>();
+      <span class="fn">check_boot_completion</span>();
+    <span class="kw">join</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">check_gdma_transfer</span>();
+    <span class="ty">gdma_seq_item</span> item;
+    <span class="kw">forever begin</span>
+      gdma_fifo.get(item);
+      <span class="kw">if</span> (item.xfer_done) <span class="kw">begin</span>
+        <span class="cm">// Compare SRAM content with flash reference model</span>
+        <span class="kw">foreach</span> (item.data[i]) <span class="kw">begin</span>
+          <span class="kw">if</span> (item.data[i] !== sram_model[item.dst_addr/<span class="num">4</span> + i])
+            <span class="pp">`uvm_error</span>("SB", $sformatf(
+              "GDMA data mismatch at addr=0x%0h: got=0x%0h exp=0x%0h",
+              item.dst_addr + i*<span class="num">4</span>, item.data[i], sram_model[item.dst_addr/<span class="num">4</span>+i]))
+          <span class="kw">else</span>
+            <span class="pp">`uvm_info</span>("SB", "GDMA transfer verified OK", UVM_HIGH)
+        <span class="kw">end</span>
+        gdma_done = <span class="num">1</span>;
+      <span class="kw">end</span>
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">check_boot_completion</span>();
+    <span class="kw">wait</span> (boot_rom_done && gdma_done && pll_locked);
+    <span class="pp">`uvm_info</span>("SB", "✅ Boot sequence completed successfully!", UVM_NONE)
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></pre>
+        </div>
+      </div>
+
+      <div id="p0-test" class="section-pane" style="display:none">
+        <h3 class="section-title">Boot Sequence Test Cases</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">boot_base_test.sv — Base Test</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">class</span> <span class="ty">boot_base_test</span> <span class="kw">extends</span> <span class="ty">uvm_test</span>;
+  <span class="pp">`uvm_component_utils(boot_base_test)</span>
+
+  <span class="ty">boot_env</span> env;
+
+  <span class="kw">function new</span>(string name = "boot_base_test", <span class="ty">uvm_component</span> parent = <span class="kw">null</span>);
+    <span class="kw">super</span>.new(name, parent);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">build_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="kw">super</span>.build_phase(phase);
+    env = <span class="ty">boot_env</span>::<span class="fn">type_id::create</span>("env", this);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="ty">boot_primary_seq</span> seq;
+    phase.<span class="fn">raise_objection</span>(this);
+    seq = <span class="ty">boot_primary_seq</span>::<span class="fn">type_id::create</span>("seq");
+    seq.<span class="fn">start</span>(env.ahb_agt.sequencer);
+    phase.<span class="fn">drop_objection</span>(this);
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span>
+
+<span class="cm">// ─── Primary Boot ROM Sequence ───────────────────────────────────</span>
+<span class="kw">class</span> <span class="ty">boot_primary_seq</span> <span class="kw">extends</span> <span class="ty">uvm_sequence</span> #(<span class="ty">ahb_seq_item</span>);
+  <span class="pp">`uvm_object_utils(boot_primary_seq)</span>
+
+  <span class="kw">task</span> <span class="fn">body</span>();
+    <span class="ty">ahb_seq_item</span> item;
+
+    <span class="cm">// Step 1: Reset and check reset vector fetch</span>
+    <span class="pp">`uvm_info</span>(<span class="str">"BOOT_SEQ"</span>, <span class="str">"=== Applying Reset ==="</span>, UVM_NONE)
+    <span class="fn">apply_reset</span>();
+
+    <span class="cm">// Step 2: Verify ROM fetch at reset vector 0x00000000</span>
+    item = <span class="ty">ahb_seq_item</span>::<span class="fn">type_id::create</span>(<span class="str">"item"</span>);
+    start_item(item);
+    <span class="kw">if</span>(!item.<span class="fn">randomize</span>() <span class="kw">with</span> {
+      addr     == <span class="num">32'h0000_0000</span>;
+      rw       == AHB_READ;
+      burst    == SINGLE;
+    }) <span class="pp">`uvm_fatal</span>(<span class="str">"RAND"</span>, <span class="str">"Randomization failed"</span>)
+    finish_item(item);
+    <span class="pp">`uvm_info</span>(<span class="str">"BOOT_SEQ"</span>, $sformatf(<span class="str">"Reset vector fetch: data=0x%0h"</span>, item.rdata), UVM_NONE)
+
+    <span class="cm">// Step 3: PLL configuration sequence</span>
+    <span class="fn">configure_pll</span>();
+
+    <span class="cm">// Step 4: Wait for PLL lock</span>
+    <span class="fn">wait_pll_lock</span>(<span class="num">1000</span>); <span class="cm">// timeout in cycles</span>
+
+    <span class="cm">// Step 5: Enable clocks to all IPs</span>
+    <span class="fn">enable_ip_clocks</span>();
+
+    <span class="cm">// Step 6: Program GDMA for secondary boot copy</span>
+    <span class="fn">program_gdma_boot_copy</span>();
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">configure_pll</span>();
+    <span class="ty">ahb_seq_item</span> item = <span class="ty">ahb_seq_item</span>::<span class="fn">type_id::create</span>(<span class="str">"pll_cfg"</span>);
+    <span class="cm">// Write PLL N/M/P dividers for 400 MHz output</span>
+    start_item(item);
+    <span class="kw">if</span>(!item.<span class="fn">randomize</span>() <span class="kw">with</span> {
+      addr  == <span class="num">32'hE001_0000</span>; <span class="cm">// PLL_CTRL reg</span>
+      rw    == AHB_WRITE;
+      wdata == <span class="num">32'h0001_0064</span>; <span class="cm">// N=100, bypass=0</span>
+    }) <span class="pp">`uvm_fatal</span>(<span class="str">"RAND"</span>,<span class="str">"fail"</span>)
+    finish_item(item);
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">wait_pll_lock</span>(int timeout_cycles);
+    <span class="ty">ahb_seq_item</span> item;
+    <span class="kw">int</span> cnt = <span class="num">0</span>;
+    <span class="kw">do begin</span>
+      item = <span class="ty">ahb_seq_item</span>::<span class="fn">type_id::create</span>(<span class="str">"pll_rd"</span>);
+      start_item(item);
+      item.addr = <span class="num">32'hE001_0004</span>; <span class="cm">// PLL_STATUS</span>
+      item.rw   = AHB_READ;
+      finish_item(item);
+      cnt++;
+      <span class="kw">if</span> (cnt >= timeout_cycles)
+        <span class="pp">`uvm_fatal</span>(<span class="str">"PLL"</span>, <span class="str">"PLL lock timeout!"</span>)
+    <span class="kw">end while</span> (item.rdata[<span class="num">0</span>] !== <span class="num">1'b1</span>); <span class="cm">// bit0 = locked</span>
+    <span class="pp">`uvm_info</span>(<span class="str">"BOOT_SEQ"</span>, <span class="str">"PLL LOCKED ✓"</span>, UVM_NONE)
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">program_gdma_boot_copy</span>();
+    <span class="cm">// GDMA: copy 0x4000 bytes from FLASH @ 0x6000_1000 → SRAM @ 0x2000_0000</span>
+    <span class="fn">ahb_write</span>(<span class="num">32'hE002_0000</span>, <span class="num">32'h6000_1000</span>); <span class="cm">// SRC_ADDR</span>
+    <span class="fn">ahb_write</span>(<span class="num">32'hE002_0004</span>, <span class="num">32'h2000_0000</span>); <span class="cm">// DST_ADDR</span>
+    <span class="fn">ahb_write</span>(<span class="num">32'hE002_0008</span>, <span class="num">32'h0000_4000</span>); <span class="cm">// BYTE_COUNT = 16384</span>
+    <span class="fn">ahb_write</span>(<span class="num">32'hE002_000C</span>, <span class="num">32'h0000_0001</span>); <span class="cm">// CTRL: enable DMA</span>
+    <span class="pp">`uvm_info</span>(<span class="str">"BOOT_SEQ"</span>, <span class="str">"GDMA programmed for secondary boot copy"</span>, UVM_NONE)
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></pre>
+        </div>
+      </div>
+
+      <div id="p0-assert" class="section-pane" style="display:none">
+        <h3 class="section-title">SystemVerilog Assertions (SVA)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">boot_assertions.sv — Boot Sequence Assertions</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">module</span> <span class="ty">boot_assertions</span> (
+  <span class="kw">input logic</span>        clk, rst_n,
+  <span class="kw">input logic</span>        pll_lock,
+  <span class="kw">input logic</span>        cpu_clk_en,
+  <span class="kw">input logic</span>        gdma_start,
+  <span class="kw">input logic</span>        gdma_done,
+  <span class="kw">input logic</span> [<span class="num">31:0</span>] ahb_addr,
+  <span class="kw">input logic</span>        ahb_valid,
+  <span class="kw">input logic</span>        sec_boot_jump
+);
+
+  <span class="cm">// ── A1: CPU clock must NOT be enabled before PLL lock ──────────</span>
+  <span class="kw">property</span> <span class="fn">cpu_clk_after_pll_lock</span>;
+    @(posedge clk) <span class="kw">disable iff</span> (!rst_n)
+    cpu_clk_en |-> pll_lock;
+  <span class="kw">endproperty</span>
+  <span class="fn">A1_CPU_CLK_AFTER_LOCK</span>: <span class="kw">assert property</span> (<span class="fn">cpu_clk_after_pll_lock</span>)
+    <span class="kw">else</span> $error(<span class="str">"FAIL: CPU clock enabled before PLL locked!"</span>);
+
+  <span class="cm">// ── A2: GDMA must start only after PLL lock ─────────────────────</span>
+  <span class="kw">property</span> <span class="fn">gdma_after_pll</span>;
+    @(posedge clk) <span class="kw">disable iff</span> (!rst_n)
+    $rose(gdma_start) |-> pll_lock;
+  <span class="kw">endproperty</span>
+  <span class="fn">A2_GDMA_AFTER_PLL</span>: <span class="kw">assert property</span> (<span class="fn">gdma_after_pll</span>)
+    <span class="kw">else</span> $error(<span class="str">"FAIL: GDMA started before PLL locked!"</span>);
+
+  <span class="cm">// ── A3: ROM fetch at reset vector within 10 cycles of deassertion ─</span>
+  <span class="kw">property</span> <span class="fn">rom_fetch_after_reset</span>;
+    @(posedge clk)
+    $rose(rst_n) |-> ##[<span class="num">1</span>:<span class="num">10</span>] (ahb_valid && ahb_addr == <span class="num">32'h0</span>);
+  <span class="kw">endproperty</span>
+  <span class="fn">A3_ROM_FETCH</span>: <span class="kw">assert property</span> (<span class="fn">rom_fetch_after_reset</span>)
+    <span class="kw">else</span> $error(<span class="str">"FAIL: No ROM fetch after reset deassertion!"</span>);
+
+  <span class="cm">// ── A4: Secondary boot jump must happen after GDMA done ─────────</span>
+  <span class="kw">property</span> <span class="fn">sec_boot_after_gdma</span>;
+    @(posedge clk) <span class="kw">disable iff</span> (!rst_n)
+    $rose(sec_boot_jump) |-> gdma_done;
+  <span class="kw">endproperty</span>
+  <span class="fn">A4_SEC_BOOT_ORDER</span>: <span class="kw">assert property</span> (<span class="fn">sec_boot_after_gdma</span>)
+    <span class="kw">else</span> $error(<span class="str">"FAIL: CPU jumped to secondary boot before GDMA completed!"</span>);
+
+  <span class="cm">// ── A5: GDMA done must arrive within 10000 cycles of start ──────</span>
+  <span class="kw">property</span> <span class="fn">gdma_completion_timeout</span>;
+    @(posedge clk) <span class="kw">disable iff</span> (!rst_n)
+    $rose(gdma_start) |-> ##[<span class="num">1</span>:<span class="num">10000</span>] gdma_done;
+  <span class="kw">endproperty</span>
+  <span class="fn">A5_GDMA_TIMEOUT</span>: <span class="kw">assert property</span> (<span class="fn">gdma_completion_timeout</span>)
+    <span class="kw">else</span> $error(<span class="str">"FAIL: GDMA did not complete within timeout!"</span>);
+
+  <span class="cm">// ── Coverage: Boot phases hit ────────────────────────────────────</span>
+  <span class="fn">COV_PLL_LOCK</span>:   <span class="kw">cover property</span> (@(posedge clk) $rose(pll_lock));
+  <span class="fn">COV_GDMA_DONE</span>:  <span class="kw">cover property</span> (@(posedge clk) $rose(gdma_done));
+  <span class="fn">COV_SEC_JUMP</span>:   <span class="kw">cover property</span> (@(posedge clk) $rose(sec_boot_jump));
+
+<span class="kw">endmodule</span></pre>
+        </div>
+      </div>
+
+      <div id="p0-qa" class="section-pane" style="display:none">
+        <h3 class="section-title">Interview Q&amp;A</h3>
+        <div class="qa-list">
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">What is a boot ROM and why is it immutable?</div><div class="qa-a">Boot ROM is on-chip read-only memory programmed during fabrication. It's immutable because you cannot reflash it after manufacturing. It provides the root-of-trust — if the first code that runs is tampered-proof, the entire chain of trust is secure. Any update capability would be a security vulnerability.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">Why use GDMA to copy secondary boot instead of CPU?</div><div class="qa-a">GDMA operates autonomously via bus-mastering, freeing the CPU from the copy loop. This is faster, more power-efficient, and allows the CPU to do other bring-up tasks in parallel. Also, early boot code keeps CPU complexity minimal — offloading bulk transfers to DMA is best practice.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How do you verify the PLL lock in simulation?</div><div class="qa-a">I poll the PLL_STATUS register bit0 via AHB reads in the test sequence. In assertions, I use a property that $rose(cpu_clk_en) |-> pll_lock so the tool checks this at every clock edge. Additionally I add a cover property to ensure PLL lock is hit in the test.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">What checks does your boot scoreboard perform?</div><div class="qa-a">1) ROM data integrity — compare fetched data vs expected ROM model. 2) GDMA data integrity — every word copied to SRAM matches the flash reference model. 3) Boot order — PLL lock before clock enable, GDMA done before secondary boot jump. 4) Timeout watchdogs — each stage must complete within N cycles.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How did you handle PLL frequency verification?</div><div class="qa-a">By using the real-time simulation clock. I measured the output clock period in the monitor using $realtime between rising edges, then compared against the expected period derived from the N/M/P divider register values. An error was flagged if the frequency was outside ±1% tolerance.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         PROJECT 2 : QSPI IP VERIFICATION
+    ═══════════════════════════════════════════════════════ -->
+    <div id="p1" class="section">
+
+      <div id="p1-overview" class="section-pane active">
+        <div class="overview-card" style="border-top-color:#c084fc">
+          <h2>⚡ QSPI IP Verification at Automotive SoC Level</h2>
+          <div class="meta">
+            <span class="meta-item">🏢 Alif Semiconductors</span>
+            <span class="meta-item">🎯 Automotive Grade</span>
+            <span class="meta-item">💾 Micron Flash Model</span>
+          </div>
+          <p>QSPI (Quad SPI) is a high-speed variant of SPI that uses 4 data lines (IO0–IO3) to transfer data 4× faster. It's used to boot Cortex-A32 processor and provides direct/DMA access to external Flash.</p>
+          <ul>
+            <li>Standard SPI: 1 data line, 8 cycles per byte. QSPI: 4 lines, 2 cycles per byte.</li>
+            <li>Supports Single/Dual/Quad I/O modes and XIP (Execute-In-Place).</li>
+            <li>Verified GDMA ↔ QSPI connectivity and memory transfers.</li>
+            <li>Integrated Micron Flash behavioral model as memory stimulus.</li>
+          </ul>
+        </div>
+        <div class="concept-grid">
+          <div class="concept-card"><h4>SPI Modes (CPOL/CPHA)</h4><p>CPOL=0/CPHA=0 (Mode 0): clock idle low, data sampled on rising edge. QSPI typically uses Mode 0 or Mode 3. Your driver must set correct polarity before transactions.</p></div>
+          <div class="concept-card"><h4>QSPI Transaction Phases</h4><p>Every QSPI op has: 1) Command byte (1 line), 2) Address bytes (1/4 lines), 3) Dummy cycles, 4) Data phase (4 lines). The driver must model each phase's line count and timing.</p></div>
+          <div class="concept-card"><h4>XIP / Direct Mode</h4><p>In direct mode, the processor reads QSPI address space as if it's memory (the controller generates SPI commands automatically). Verification checks that mapped addresses produce correct Flash reads.</p></div>
+          <div class="concept-card"><h4>Flash Model Integration</h4><p>A behavioral Micron Flash model is instantiated in the TB top. The QSPI signals connect to it. The model responds to standard Flash commands (0x03 Read, 0x6B Quad Read, 0x02 Page Program, etc.).</p></div>
+        </div>
+      </div>
+
+      <div id="p1-agent" class="section-pane" style="display:none">
+        <h3 class="section-title">QSPI UVM Agent</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">qspi_seq_item.sv — Transaction Object</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">class</span> <span class="ty">qspi_seq_item</span> <span class="kw">extends</span> <span class="ty">uvm_sequence_item</span>;
+  <span class="pp">`uvm_object_utils_begin(qspi_seq_item)</span>
+    <span class="pp">`uvm_field_enum</span>(<span class="ty">qspi_cmd_e</span>,  cmd,       UVM_ALL_ON)
+    <span class="pp">`uvm_field_int</span>(              addr,      UVM_ALL_ON)
+    <span class="pp">`uvm_field_int</span>(              dummy_cyc, UVM_ALL_ON)
+    <span class="pp">`uvm_field_array_int</span>(        data,      UVM_ALL_ON)
+    <span class="pp">`uvm_field_enum</span>(<span class="ty">io_mode_e</span>,   io_mode,   UVM_ALL_ON)
+  <span class="pp">`uvm_object_utils_end</span>
+
+  <span class="cm">// Command codes (from Flash datasheet)</span>
+  <span class="kw">typedef enum logic</span> [<span class="num">7:0</span>] {
+    QSPI_READ        = <span class="num">8'h03</span>,  <span class="cm">// Standard Read</span>
+    QSPI_FAST_READ   = <span class="num">8'h0B</span>,  <span class="cm">// Fast Read (with dummy)</span>
+    QSPI_QUAD_READ   = <span class="num">8'h6B</span>,  <span class="cm">// Quad Output Fast Read</span>
+    QSPI_PAGE_PROG   = <span class="num">8'h02</span>,  <span class="cm">// Page Program (write)</span>
+    QSPI_SECTOR_ERASE= <span class="num">8'hD8</span>,  <span class="cm">// 64KB Sector Erase</span>
+    QSPI_CHIP_ERASE  = <span class="num">8'hC7</span>,  <span class="cm">// Bulk Erase</span>
+    QSPI_RDSR        = <span class="num">8'h05</span>,  <span class="cm">// Read Status Register</span>
+    QSPI_WREN        = <span class="num">8'h06</span>   <span class="cm">// Write Enable</span>
+  } <span class="ty">qspi_cmd_e</span>;
+
+  <span class="kw">typedef enum</span> {
+    SIO_SINGLE, SIO_DUAL, SIO_QUAD
+  } <span class="ty">io_mode_e</span>;
+
+  <span class="kw">rand</span> <span class="ty">qspi_cmd_e</span>    cmd;
+  <span class="kw">rand</span> <span class="kw">logic</span> [<span class="num">23:0</span>]  addr;       <span class="cm">// 24-bit flash address</span>
+  <span class="kw">rand</span> <span class="kw">int unsigned</span>  dummy_cyc;  <span class="cm">// dummy clock cycles</span>
+  <span class="kw">rand</span> <span class="kw">byte unsigned</span> data[];     <span class="cm">// payload bytes</span>
+  <span class="kw">rand</span> <span class="ty">io_mode_e</span>     io_mode;
+       bit            status_wip; <span class="cm">// WIP bit from flash status reg</span>
+
+  <span class="cm">// Constraints</span>
+  <span class="kw">constraint</span> <span class="fn">c_addr</span>    { addr inside {[<span class="num">24'h00_0000</span> : <span class="num">24'hFF_FFFF</span>]}; }
+  <span class="kw">constraint</span> <span class="fn">c_dummy</span>  { dummy_cyc inside {<span class="num">0</span>, <span class="num">8</span>, <span class="num">10</span>}; }
+  <span class="kw">constraint</span> <span class="fn">c_size</span>   { data.size() inside {[<span class="num">1</span>:<span class="num">256</span>]}; } <span class="cm">// max 1 page</span>
+  <span class="kw">constraint</span> <span class="fn">c_quad_dummy</span> {
+    (cmd == QSPI_QUAD_READ) -> dummy_cyc == <span class="num">8</span>;
+    (cmd == QSPI_FAST_READ) -> dummy_cyc == <span class="num">8</span>;
+    (cmd == QSPI_READ)      -> dummy_cyc == <span class="num">0</span>;
+  }
+
+  <span class="kw">function new</span>(string name = "qspi_seq_item");
+    <span class="kw">super</span>.new(name);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function string</span> <span class="fn">convert2string</span>();
+    <span class="kw">return</span> $sformatf(<span class="str">"CMD=%s ADDR=0x%06h MODE=%s DATA[0..%0d]=0x%02h..."</span>,
+      cmd.name(), addr, io_mode.name(), data.size()-<span class="num">1</span>, data[<span class="num">0</span>]);
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">qspi_driver.sv — Bus-Functional Model Driver</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">class</span> <span class="ty">qspi_driver</span> <span class="kw">extends</span> <span class="ty">uvm_driver</span> #(<span class="ty">qspi_seq_item</span>);
+  <span class="pp">`uvm_component_utils(qspi_driver)</span>
+
+  <span class="kw">virtual</span> <span class="ty">qspi_if</span> vif;
+
+  <span class="kw">function new</span>(string name, <span class="ty">uvm_component</span> parent);
+    <span class="kw">super</span>.new(name, parent);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">build_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="kw">if</span>(!<span class="fn">uvm_config_db</span>#(<span class="kw">virtual</span> <span class="ty">qspi_if</span>)::<span class="fn">get</span>(this,<span class="str">""</span>,<span class="str">"vif"</span>,vif))
+      <span class="pp">`uvm_fatal</span>(<span class="str">"CFG"</span>,<span class="str">"QSPI vif not found"</span>)
+  <span class="kw">endfunction</span>
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="ty">qspi_seq_item</span> item;
+    vif.csn = <span class="num">1</span>; vif.sclk = <span class="num">0</span>;
+    <span class="kw">forever begin</span>
+      seq_item_port.get_next_item(item);
+      <span class="fn">drive_transaction</span>(item);
+      seq_item_port.item_done();
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">drive_transaction</span>(<span class="ty">qspi_seq_item</span> item);
+    <span class="fn">assert_cs</span>();
+    <span class="fn">drive_cmd_byte</span>(item.cmd);       <span class="cm">// always single line</span>
+    <span class="fn">drive_addr</span>(item.addr, item.io_mode);
+    <span class="fn">drive_dummy_cycles</span>(item.dummy_cyc);
+    <span class="kw">if</span> (item.cmd inside {QSPI_PAGE_PROG})
+      <span class="fn">drive_data_out</span>(item.data, item.io_mode);
+    <span class="kw">else if</span> (item.cmd inside {QSPI_READ, QSPI_FAST_READ, QSPI_QUAD_READ})
+      <span class="fn">sample_data_in</span>(item.data, item.io_mode);
+    <span class="fn">deassert_cs</span>();
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">drive_cmd_byte</span>(<span class="kw">logic</span>[<span class="num">7:0</span>] cmd);
+    <span class="kw">for</span> (int i = <span class="num">7</span>; i >= <span class="num">0</span>; i--) <span class="kw">begin</span>
+      @(negedge vif.sclk);
+      vif.io[<span class="num">0</span>] = cmd[i]; <span class="cm">// MOSI single line</span>
+      <span class="fn">toggle_clk</span>();
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">drive_addr</span>(<span class="kw">logic</span>[<span class="num">23:0</span>] addr, <span class="ty">io_mode_e</span> mode);
+    <span class="kw">case</span> (mode)
+      SIO_SINGLE: <span class="fn">shift_bits_single</span>(addr, <span class="num">24</span>);
+      SIO_DUAL:   <span class="fn">shift_bits_dual</span>  (addr, <span class="num">24</span>);
+      SIO_QUAD:   <span class="fn">shift_bits_quad</span>  (addr, <span class="num">24</span>);
+    <span class="kw">endcase</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">shift_bits_quad</span>(<span class="kw">logic</span>[<span class="num">31:0</span>] data, int nbits);
+    <span class="cm">// Drive 4 bits per clock cycle on IO[3:0]</span>
+    <span class="kw">for</span> (int i = nbits-<span class="num">1</span>; i >= <span class="num">0</span>; i -= <span class="num">4</span>) <span class="kw">begin</span>
+      @(negedge vif.sclk);
+      vif.io = data[i-:<span class="num">4</span>]; <span class="cm">// drive nibble on all 4 IOs</span>
+      <span class="fn">toggle_clk</span>();
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">drive_dummy_cycles</span>(int n);
+    <span class="kw">repeat</span>(n) <span class="kw">begin</span>
+      vif.io = <span class="num">4'hz</span>; <span class="cm">// tristate during dummy</span>
+      <span class="fn">toggle_clk</span>();
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">assert_cs</span>();
+    @(negedge vif.sclk); vif.csn = <span class="num">0</span>;
+  <span class="kw">endtask</span>
+  <span class="kw">task</span> <span class="fn">deassert_cs</span>();
+    @(posedge vif.sclk); vif.csn = <span class="num">1</span>;
+  <span class="kw">endtask</span>
+  <span class="kw">task</span> <span class="fn">toggle_clk</span>();
+    #<span class="num">5</span>; vif.sclk = ~vif.sclk;
+    #<span class="num">5</span>; vif.sclk = ~vif.sclk;
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></pre>
+        </div>
+      </div>
+
+      <div id="p1-scoreboard" class="section-pane" style="display:none">
+        <h3 class="section-title">QSPI Scoreboard &amp; Coverage</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">qspi_scoreboard.sv</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">class</span> <span class="ty">qspi_scoreboard</span> <span class="kw">extends</span> <span class="ty">uvm_scoreboard</span>;
+  <span class="pp">`uvm_component_utils(qspi_scoreboard)</span>
+
+  <span class="ty">uvm_tlm_analysis_fifo</span> #(<span class="ty">qspi_seq_item</span>) expected_fifo;
+  <span class="ty">uvm_tlm_analysis_fifo</span> #(<span class="ty">qspi_seq_item</span>) actual_fifo;
+  <span class="ty">uvm_analysis_export</span>   #(<span class="ty">qspi_seq_item</span>) exp_port, act_port;
+
+  <span class="cm">// Flash reference model: address → data</span>
+  <span class="kw">byte unsigned</span> flash_model[<span class="kw">int unsigned</span>];
+
+  int pass_cnt, fail_cnt;
+
+  <span class="kw">function new</span>(string name, <span class="ty">uvm_component</span> parent);
+    <span class="kw">super</span>.new(name, parent);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">build_phase</span>(<span class="ty">uvm_phase</span> phase);
+    expected_fifo = <span class="kw">new</span>(<span class="str">"expected_fifo"</span>, this);
+    actual_fifo   = <span class="kw">new</span>(<span class="str">"actual_fifo"</span>,   this);
+    exp_port = <span class="kw">new</span>(<span class="str">"exp_port"</span>, this);
+    act_port = <span class="kw">new</span>(<span class="str">"act_port"</span>, this);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">connect_phase</span>(<span class="ty">uvm_phase</span> phase);
+    exp_port.connect(expected_fifo.analysis_export);
+    act_port.connect(actual_fifo.analysis_export);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="ty">qspi_seq_item</span> exp_item, act_item;
+    <span class="kw">forever begin</span>
+      expected_fifo.get(exp_item);
+      actual_fifo.get(act_item);
+      <span class="fn">compare</span>(exp_item, act_item);
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">function void</span> <span class="fn">compare</span>(<span class="ty">qspi_seq_item</span> exp, <span class="ty">qspi_seq_item</span> act);
+    <span class="kw">if</span> (exp.cmd !== act.cmd) <span class="kw">begin</span>
+      <span class="pp">`uvm_error</span>(<span class="str">"SB"</span>, $sformatf(<span class="str">"CMD mismatch: exp=%s act=%s"</span>, exp.cmd.name(), act.cmd.name()))
+      fail_cnt++; <span class="kw">return</span>;
+    <span class="kw">end</span>
+    <span class="kw">if</span> (exp.addr !== act.addr) <span class="kw">begin</span>
+      <span class="pp">`uvm_error</span>(<span class="str">"SB"</span>, $sformatf(<span class="str">"ADDR mismatch: exp=0x%06h act=0x%06h"</span>, exp.addr, act.addr))
+      fail_cnt++; <span class="kw">return</span>;
+    <span class="kw">end</span>
+    <span class="kw">foreach</span> (exp.data[i]) <span class="kw">begin</span>
+      <span class="kw">if</span> (exp.data[i] !== act.data[i]) <span class="kw">begin</span>
+        <span class="pp">`uvm_error</span>(<span class="str">"SB"</span>, $sformatf(<span class="str">"DATA[%0d] mismatch: exp=0x%02h act=0x%02h"</span>,
+          i, exp.data[i], act.data[i]))
+        fail_cnt++;
+      <span class="kw">end else</span>
+        pass_cnt++;
+    <span class="kw">end</span>
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">report_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="pp">`uvm_info</span>(<span class="str">"SB"</span>, $sformatf(<span class="str">"QSPI Scoreboard: PASS=%0d FAIL=%0d"</span>, pass_cnt, fail_cnt), UVM_NONE)
+    <span class="kw">if</span> (fail_cnt > <span class="num">0</span>)
+      <span class="pp">`uvm_error</span>(<span class="str">"SB"</span>, <span class="str">"*** TEST FAILED ***"</span>)
+    <span class="kw">else</span>
+      <span class="pp">`uvm_info</span>(<span class="str">"SB"</span>, <span class="str">"*** TEST PASSED ✓ ***"</span>, UVM_NONE)
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span>
+
+<span class="cm">// ─── Functional Coverage ─────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="ty">qspi_coverage</span> <span class="kw">extends</span> <span class="ty">uvm_subscriber</span> #(<span class="ty">qspi_seq_item</span>);
+  <span class="pp">`uvm_component_utils(qspi_coverage)</span>
+
+  <span class="ty">qspi_seq_item</span> item;
+
+  <span class="kw">covergroup</span> <span class="fn">qspi_cg</span>;
+    CMD_CP: <span class="kw">coverpoint</span> item.cmd {
+      bins read_single  = {QSPI_READ};
+      bins read_fast    = {QSPI_FAST_READ};
+      bins read_quad    = {QSPI_QUAD_READ};
+      bins page_prog    = {QSPI_PAGE_PROG};
+      bins erase_sector = {QSPI_SECTOR_ERASE};
+      bins erase_chip   = {QSPI_CHIP_ERASE};
+    }
+    MODE_CP: <span class="kw">coverpoint</span> item.io_mode;
+    ADDR_CP: <span class="kw">coverpoint</span> item.addr {
+      bins low   = {[<span class="num">24'h0</span>    : <span class="num">24'h1FFFF</span>]};
+      bins mid   = {[<span class="num">24'h20000</span>: <span class="num">24'hBFFFF</span>]};
+      bins high  = {[<span class="num">24'hC0000</span>: <span class="num">24'hFFFFFF</span>]};
+    }
+    CMD_X_MODE: <span class="kw">cross</span> CMD_CP, MODE_CP;
+  <span class="kw">endgroup</span>
+
+  <span class="kw">function new</span>(string name, <span class="ty">uvm_component</span> parent);
+    <span class="kw">super</span>.new(name, parent);
+    qspi_cg = <span class="kw">new</span>();
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function void</span> <span class="fn">write</span>(<span class="ty">qspi_seq_item</span> t);
+    item = t; qspi_cg.<span class="fn">sample</span>();
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span></pre>
+        </div>
+      </div>
+
+      <div id="p1-qa" class="section-pane" style="display:none">
+        <h3 class="section-title">Interview Q&amp;A</h3>
+        <div class="qa-list">
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">What is the difference between SPI and QSPI?</div><div class="qa-a">Standard SPI uses 1 data line (MOSI/MISO alternating) — 8 clock cycles per byte. QSPI uses 4 bidirectional data lines (IO0–IO3) — only 2 cycles per byte. This 4× throughput improvement is critical for booting from Flash quickly. QSPI is backward-compatible: command phase is still single-line, only data/address use quad mode.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How did you integrate the Micron Flash model?</div><div class="qa-a">The Micron Flash behavioral model (.sv file from Micron's website) was instantiated in tb_top.sv. Its IO pins were connected to the QSPI controller's CSN, SCLK, IO[3:0] signals via the interface. The model automatically responds to standard Flash commands (0x03 read, 0x6B quad read, 0x02 program) — no extra stimulus needed. I pre-loaded it with expected boot binary via $readmemh.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How did you verify the boot flow via QSPI?</div><div class="qa-a">I created a directed test that: 1) Asserted reset, 2) Monitored AHB reads from the CPU to the QSPI's memory-mapped region, 3) Used the QSPI monitor to capture every SPI transaction, 4) Cross-checked that each CPU memory read generated a correct QSPI fast-read command to the right Flash address, 5) Verified the data returned matched the flash model contents, 6) Tracked when execution reached the secondary boot entry point.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">What are dummy cycles in QSPI and why are they needed?</div><div class="qa-a">Dummy cycles (also called latency cycles) are clock cycles between the address phase and data phase where no data is driven. They allow the Flash device time to retrieve data from its internal array before driving it out. Fast Read requires 8 dummy cycles; Quad IO Fast Read requires 10. If you get dummy cycles wrong, you get corrupted data — this is a common verification failure mode.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How did you verify GDMA↔QSPI data path?</div><div class="qa-a">I programmed the GDMA with src=QSPI_DATA_REG, dst=SRAM_BASE, byte_count=N. In the simulation I monitored: 1) GDMA issues correct AHB transactions to QSPI controller, 2) QSPI controller produces correct SPI commands to Flash, 3) Flash returns data, 4) Data reaches SRAM intact. I compared SRAM contents against the Flash model contents using the scoreboard after the transfer completed.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         PROJECT 3 : GDMA VERIFICATION
+    ═══════════════════════════════════════════════════════ -->
+    <div id="p2" class="section">
+
+      <div id="p2-overview" class="section-pane active">
+        <div class="overview-card" style="border-top-color:#10b981">
+          <h2>🔄 GDMA Verification at SOC Level</h2>
+          <div class="meta">
+            <span class="meta-item">🏢 Allied Vision</span>
+            <span class="meta-item">🎯 Memory-to-Memory DMA</span>
+            <span class="meta-item">🚌 AHB Master</span>
+          </div>
+          <p>The Generic DMA (GDMA) is a single-channel bus-master DMA engine that moves data between memory regions without CPU involvement. Verification ensures correct addressing, byte counting, and data integrity across all transfer configurations.</p>
+          <ul>
+            <li>AHB master: issues read bursts from source, write bursts to destination.</li>
+            <li>Programmable: src addr, dst addr, byte count, burst length, data width.</li>
+            <li>Completion interrupt when transfer done.</li>
+            <li>Scoreboard compares source snapshot vs destination for every transfer.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="p2-env" class="section-pane" style="display:none">
+        <h3 class="section-title">GDMA UVM Testbench</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">gdma_seq_item.sv — Transaction</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">class</span> <span class="ty">gdma_seq_item</span> <span class="kw">extends</span> <span class="ty">uvm_sequence_item</span>;
+  <span class="pp">`uvm_object_utils_begin(gdma_seq_item)</span>
+    <span class="pp">`uvm_field_int</span>(src_addr,    UVM_ALL_ON)
+    <span class="pp">`uvm_field_int</span>(dst_addr,    UVM_ALL_ON)
+    <span class="pp">`uvm_field_int</span>(byte_count,  UVM_ALL_ON)
+    <span class="pp">`uvm_field_int</span>(burst_len,   UVM_ALL_ON)
+    <span class="pp">`uvm_field_enum</span>(<span class="ty">data_width_e</span>, dwidth, UVM_ALL_ON)
+  <span class="pp">`uvm_object_utils_end</span>
+
+  <span class="kw">typedef enum</span> { DW_BYTE, DW_HWORD, DW_WORD } <span class="ty">data_width_e</span>;
+
+  <span class="kw">rand</span> <span class="kw">logic</span> [<span class="num">31:0</span>] src_addr;
+  <span class="kw">rand</span> <span class="kw">logic</span> [<span class="num">31:0</span>] dst_addr;
+  <span class="kw">rand</span> <span class="kw">int unsigned</span> byte_count;
+  <span class="kw">rand</span> <span class="kw">int unsigned</span> burst_len;   <span class="cm">// 1, 4, 8, 16</span>
+  <span class="kw">rand</span> <span class="ty">data_width_e</span>  dwidth;
+       bit           xfer_done;
+       <span class="kw">logic</span> [<span class="num">31:0</span>] data[];  <span class="cm">// captured DMA payload</span>
+
+  <span class="kw">constraint</span> <span class="fn">c_src</span>  { src_addr[<span class="num">1:0</span>] == <span class="num">2'b00</span>; } <span class="cm">// word-aligned</span>
+  <span class="kw">constraint</span> <span class="fn">c_dst</span>  { dst_addr[<span class="num">1:0</span>] == <span class="num">2'b00</span>; }
+  <span class="kw">constraint</span> <span class="fn">c_cnt</span>  { byte_count inside {[<span class="num">4</span>:<span class="num">4096</span>]}; byte_count % <span class="num">4</span> == <span class="num">0</span>; }
+  <span class="kw">constraint</span> <span class="fn">c_burst</span>{ burst_len inside {<span class="num">1</span>,<span class="num">4</span>,<span class="num">8</span>,<span class="num">16</span>}; }
+  <span class="kw">constraint</span> <span class="fn">c_nooverlap</span> {
+    (dst_addr > src_addr) -> (dst_addr >= src_addr + byte_count);
+    (dst_addr < src_addr) -> (src_addr >= dst_addr + byte_count);
+  }
+
+  <span class="kw">function new</span>(string name="gdma_seq_item"); <span class="kw">super</span>.new(name); <span class="kw">endfunction</span>
+<span class="kw">endclass</span></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">gdma_scoreboard.sv — Memory Integrity Checker</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">class</span> <span class="ty">gdma_scoreboard</span> <span class="kw">extends</span> <span class="ty">uvm_scoreboard</span>;
+  <span class="pp">`uvm_component_utils(gdma_scoreboard)</span>
+
+  <span class="ty">uvm_analysis_export</span>   #(<span class="ty">ahb_seq_item</span>) ahb_port;
+  <span class="ty">uvm_tlm_analysis_fifo</span> #(<span class="ty">ahb_seq_item</span>) ahb_fifo;
+
+  <span class="cm">// Reference memory model</span>
+  <span class="kw">logic</span> [<span class="num">7:0</span>] mem_model[<span class="kw">int unsigned</span>];
+
+  <span class="cm">// Pending transfer tracking</span>
+  <span class="kw">typedef struct</span> {
+    <span class="kw">logic</span>[<span class="num">31:0</span>] src, dst;
+    int          cnt;
+  } xfer_t;
+  xfer_t pending_xfer;
+  bit    xfer_active;
+
+  int pass_cnt, fail_cnt;
+
+  <span class="kw">function void</span> <span class="fn">build_phase</span>(<span class="ty">uvm_phase</span> phase);
+    ahb_fifo = <span class="kw">new</span>(<span class="str">"ahb_fifo"</span>, this);
+    ahb_port = <span class="kw">new</span>(<span class="str">"ahb_port"</span>, this);
+  <span class="kw">endfunction</span>
+  <span class="kw">function void</span> <span class="fn">connect_phase</span>(<span class="ty">uvm_phase</span> phase);
+    ahb_port.connect(ahb_fifo.analysis_export);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="ty">ahb_seq_item</span> item;
+    <span class="kw">forever begin</span>
+      ahb_fifo.get(item);
+      <span class="kw">if</span> (item.rw == AHB_READ  && xfer_active)
+        <span class="fn">update_src_model</span>(item);
+      <span class="kw">if</span> (item.rw == AHB_WRITE && xfer_active)
+        <span class="fn">check_dst_write</span>(item);
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">update_src_model</span>(<span class="ty">ahb_seq_item</span> item);
+    <span class="cm">// Capture what was read from source memory</span>
+    <span class="kw">for</span> (int i=<span class="num">0</span>; i<item.burst_words; i++) <span class="kw">begin</span>
+      mem_model[item.addr + i*<span class="num">4</span>    ] = item.data[i][<span class="num">7:0</span>];
+      mem_model[item.addr + i*<span class="num">4</span> + <span class="num">1</span>] = item.data[i][<span class="num">15:8</span>];
+      mem_model[item.addr + i*<span class="num">4</span> + <span class="num">2</span>] = item.data[i][<span class="num">23:16</span>];
+      mem_model[item.addr + i*<span class="num">4</span> + <span class="num">3</span>] = item.data[i][<span class="num">31:24</span>];
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">check_dst_write</span>(<span class="ty">ahb_seq_item</span> item);
+    <span class="cm">// Compare written data against captured source model</span>
+    <span class="kw">logic</span>[<span class="num">31:0</span>] src_offset = item.addr - pending_xfer.dst + pending_xfer.src;
+    <span class="kw">for</span> (int i=<span class="num">0</span>; i<item.burst_words; i++) <span class="kw">begin</span>
+      <span class="kw">logic</span>[<span class="num">31:0</span>] exp_data = {
+        mem_model[src_offset+i*<span class="num">4</span>+<span class="num">3</span>], mem_model[src_offset+i*<span class="num">4</span>+<span class="num">2</span>],
+        mem_model[src_offset+i*<span class="num">4</span>+<span class="num">1</span>], mem_model[src_offset+i*<span class="num">4</span>]
+      };
+      <span class="kw">if</span> (item.data[i] !== exp_data) <span class="kw">begin</span>
+        <span class="pp">`uvm_error</span>(<span class="str">"GDMA_SB"</span>, $sformatf(
+          "Data mismatch @0x%0h: got=0x%08h exp=0x%08h",
+          item.addr+i*<span class="num">4</span>, item.data[i], exp_data))
+        fail_cnt++;
+      <span class="kw">end else</span>
+        pass_cnt++;
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">function void</span> <span class="fn">report_phase</span>(<span class="ty">uvm_phase</span> phase);
+    <span class="pp">`uvm_info</span>(<span class="str">"SB"</span>,$sformatf(<span class="str">"GDMA SB: PASS=%0d FAIL=%0d"</span>,pass_cnt,fail_cnt),UVM_NONE)
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span></pre>
+        </div>
+      </div>
+
+      <div id="p2-c" class="section-pane" style="display:none">
+        <h3 class="section-title">C Language Test (Embedded / Bare-Metal)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">gdma_test.c — Bare-Metal C Tests</span><span class="code-lang">C</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm">/* =======================================================
+ * GDMA Bare-Metal Test Suite
+ * Target: ARM Cortex-M/A, runs inside simulation (or HW)
+ * ======================================================= */</span>
+<span class="pp">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+<span class="pp">#include</span> <span class="str">&lt;string.h&gt;</span>
+<span class="pp">#include</span> <span class="str">"gdma_regs.h"</span>
+<span class="pp">#include</span> <span class="str">"uart_log.h"</span>
+
+<span class="cm">/* ── GDMA Register Map (base address) ─────────────────── */</span>
+<span class="pp">#define GDMA_BASE       0xE0020000UL</span>
+<span class="pp">#define GDMA_SRC_ADDR   (*(volatile uint32_t*)(GDMA_BASE + 0x00))</span>
+<span class="pp">#define GDMA_DST_ADDR   (*(volatile uint32_t*)(GDMA_BASE + 0x04))</span>
+<span class="pp">#define GDMA_BYTE_CNT   (*(volatile uint32_t*)(GDMA_BASE + 0x08))</span>
+<span class="pp">#define GDMA_CTRL       (*(volatile uint32_t*)(GDMA_BASE + 0x0C))</span>
+<span class="pp">#define GDMA_STATUS     (*(volatile uint32_t*)(GDMA_BASE + 0x10))</span>
+<span class="pp">#define GDMA_INT_CLR    (*(volatile uint32_t*)(GDMA_BASE + 0x14))</span>
+
+<span class="cm">/* CTRL register bits */</span>
+<span class="pp">#define GDMA_CTRL_EN        (1U &lt;&lt; 0)</span>
+<span class="pp">#define GDMA_CTRL_BURST4    (1U &lt;&lt; 4)</span>
+<span class="pp">#define GDMA_CTRL_BURST8    (2U &lt;&lt; 4)</span>
+
+<span class="cm">/* STATUS register bits */</span>
+<span class="pp">#define GDMA_STATUS_DONE    (1U &lt;&lt; 0)</span>
+<span class="pp">#define GDMA_STATUS_ERR     (1U &lt;&lt; 1)</span>
+
+<span class="cm">/* ── Source / Destination buffers ─────────────────────── */</span>
+<span class="pp">#define BUF_SIZE    1024</span>
+<span class="kw">static</span> uint8_t src_buf[BUF_SIZE] <span class="pp">__attribute__</span>((aligned(<span class="num">4</span>)));
+<span class="kw">static</span> uint8_t dst_buf[BUF_SIZE] <span class="pp">__attribute__</span>((aligned(<span class="num">4</span>)));
+
+<span class="cm">/* ── Helper: wait for GDMA completion ──────────────────── */</span>
+<span class="kw">static</span> <span class="ty">int</span> <span class="fn">gdma_wait_done</span>(<span class="kw">uint32_t</span> timeout_ms) {
+    <span class="kw">volatile</span> <span class="ty">uint32_t</span> cnt = timeout_ms * <span class="num">1000</span>;
+    <span class="kw">while</span> (cnt--) {
+        <span class="kw">if</span> (GDMA_STATUS & GDMA_STATUS_ERR) {
+            <span class="fn">uart_log</span>(<span class="str">"GDMA ERROR detected!\n"</span>);
+            <span class="kw">return</span> -<span class="num">1</span>;
+        }
+        <span class="kw">if</span> (GDMA_STATUS & GDMA_STATUS_DONE) {
+            GDMA_INT_CLR = <span class="num">0x1</span>; <span class="cm">// clear interrupt</span>
+            <span class="kw">return</span> <span class="num">0</span>;
+        }
+    }
+    <span class="fn">uart_log</span>(<span class="str">"GDMA TIMEOUT!\n"</span>);
+    <span class="kw">return</span> -<span class="num">2</span>;
+}
+
+<span class="cm">/* ── Helper: start a transfer ──────────────────────────── */</span>
+<span class="kw">static</span> <span class="ty">void</span> <span class="fn">gdma_start_transfer</span>(
+    <span class="kw">uint32_t</span> src, <span class="kw">uint32_t</span> dst, <span class="kw">uint32_t</span> bytes, <span class="kw">uint32_t</span> ctrl_flags)
+{
+    GDMA_SRC_ADDR = src;
+    GDMA_DST_ADDR = dst;
+    GDMA_BYTE_CNT = bytes;
+    GDMA_CTRL     = ctrl_flags | GDMA_CTRL_EN;
+}
+
+<span class="cm">/* ════════════════════════════════════════════════════════
+ * TEST 1: Basic word-aligned memory-to-memory transfer
+ * ════════════════════════════════════════════════════════ */</span>
+<span class="ty">int</span> <span class="fn">test_basic_m2m</span>(<span class="ty">void</span>) {
+    <span class="ty">uint32_t</span> i;
+    <span class="fn">uart_log</span>(<span class="str">"[TEST1] Basic M2M Transfer ... "</span>);
+
+    <span class="cm">/* Fill source with known pattern */</span>
+    <span class="kw">for</span> (i = <span class="num">0</span>; i < BUF_SIZE; i++)
+        src_buf[i] = (<span class="ty">uint8_t</span>)(i & <span class="num">0xFF</span>);
+    <span class="fn">memset</span>(dst_buf, <span class="num">0</span>, BUF_SIZE);
+
+    <span class="fn">gdma_start_transfer</span>((<span class="ty">uint32_t</span>)src_buf, (<span class="ty">uint32_t</span>)dst_buf,
+                         BUF_SIZE, GDMA_CTRL_BURST4);
+
+    <span class="kw">if</span> (<span class="fn">gdma_wait_done</span>(<span class="num">100</span>) != <span class="num">0</span>) <span class="kw">return</span> -<span class="num">1</span>;
+
+    <span class="cm">/* Verify */</span>
+    <span class="kw">for</span> (i = <span class="num">0</span>; i < BUF_SIZE; i++) {
+        <span class="kw">if</span> (dst_buf[i] != src_buf[i]) {
+            <span class="fn">uart_log</span>(<span class="str">"FAIL at byte %u: got=0x%02X exp=0x%02X\n"</span>,
+                      i, dst_buf[i], src_buf[i]);
+            <span class="kw">return</span> -<span class="num">1</span>;
+        }
+    }
+    <span class="fn">uart_log</span>(<span class="str">"PASS\n"</span>); <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cm">/* ════════════════════════════════════════════════════════
+ * TEST 2: Burst-8 transfer, large buffer
+ * ════════════════════════════════════════════════════════ */</span>
+<span class="ty">int</span> <span class="fn">test_burst8</span>(<span class="ty">void</span>) {
+    <span class="fn">uart_log</span>(<span class="str">"[TEST2] Burst-8 Transfer ... "</span>);
+    <span class="kw">for</span> (<span class="ty">uint32_t</span> i=<span class="num">0</span>; i<BUF_SIZE; i++)
+        src_buf[i] = (<span class="ty">uint8_t</span>)(~i);
+    <span class="fn">memset</span>(dst_buf, <span class="num">0xAB</span>, BUF_SIZE);
+
+    <span class="fn">gdma_start_transfer</span>((<span class="ty">uint32_t</span>)src_buf, (<span class="ty">uint32_t</span>)dst_buf,
+                         BUF_SIZE, GDMA_CTRL_BURST8);
+    <span class="kw">if</span> (<span class="fn">gdma_wait_done</span>(<span class="num">100</span>) != <span class="num">0</span>) <span class="kw">return</span> -<span class="num">1</span>;
+
+    <span class="kw">if</span> (<span class="fn">memcmp</span>(src_buf, dst_buf, BUF_SIZE) != <span class="num">0</span>) {
+        <span class="fn">uart_log</span>(<span class="str">"FAIL\n"</span>); <span class="kw">return</span> -<span class="num">1</span>;
+    }
+    <span class="fn">uart_log</span>(<span class="str">"PASS\n"</span>); <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cm">/* ════════════════════════════════════════════════════════
+ * TEST 3: Verify byte count accuracy (partial word)
+ * ════════════════════════════════════════════════════════ */</span>
+<span class="ty">int</span> <span class="fn">test_byte_count</span>(<span class="ty">void</span>) {
+    <span class="ty">uint32_t</span> xfer_bytes = <span class="num">100</span>; <span class="cm">/* not a multiple of 4 intentionally */</span>
+    <span class="fn">uart_log</span>(<span class="str">"[TEST3] Partial transfer %u bytes ... "</span>, xfer_bytes);
+    <span class="kw">for</span> (<span class="ty">uint32_t</span> i=<span class="num">0</span>; i<BUF_SIZE; i++) src_buf[i] = (<span class="ty">uint8_t</span>)i;
+    <span class="fn">memset</span>(dst_buf, <span class="num">0xFF</span>, BUF_SIZE);
+
+    <span class="fn">gdma_start_transfer</span>((<span class="ty">uint32_t</span>)src_buf, (<span class="ty">uint32_t</span>)dst_buf,
+                         xfer_bytes, GDMA_CTRL_BURST4);
+    <span class="kw">if</span> (<span class="fn">gdma_wait_done</span>(<span class="num">50</span>) != <span class="num">0</span>) <span class="kw">return</span> -<span class="num">1</span>;
+
+    <span class="cm">/* Only first xfer_bytes should be changed */</span>
+    <span class="kw">for</span> (<span class="ty">uint32_t</span> i=<span class="num">0</span>; i<xfer_bytes; i++) {
+        <span class="kw">if</span> (dst_buf[i] != src_buf[i]) { <span class="fn">uart_log</span>(<span class="str">"FAIL@%u\n"</span>,i); <span class="kw">return</span> -<span class="num">1</span>; }
+    }
+    <span class="cm">/* Beyond xfer_bytes must be unchanged (0xFF) */</span>
+    <span class="kw">for</span> (<span class="ty">uint32_t</span> i=xfer_bytes; i<BUF_SIZE; i++) {
+        <span class="kw">if</span> (dst_buf[i] != <span class="num">0xFF</span>) { <span class="fn">uart_log</span>(<span class="str">"FAIL: over-wrote @%u\n"</span>,i); <span class="kw">return</span> -<span class="num">1</span>; }
+    }
+    <span class="fn">uart_log</span>(<span class="str">"PASS\n"</span>); <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cm">/* ── Main entry point ──────────────────────────────────── */</span>
+<span class="ty">int</span> <span class="fn">main</span>(<span class="ty">void</span>) {
+    <span class="ty">int</span> errors = <span class="num">0</span>;
+    <span class="fn">uart_log</span>(<span class="str">"=== GDMA Test Suite ===\n"</span>);
+    errors += (<span class="fn">test_basic_m2m</span>() != <span class="num">0</span>);
+    errors += (<span class="fn">test_burst8</span>()   != <span class="num">0</span>);
+    errors += (<span class="fn">test_byte_count</span>() != <span class="num">0</span>);
+    <span class="fn">uart_log</span>(<span class="str">"Total errors: %d\n"</span>, errors);
+    <span class="kw">return</span> errors;
+}</pre>
+        </div>
+      </div>
+
+      <div id="p2-qa" class="section-pane" style="display:none">
+        <h3 class="section-title">Interview Q&amp;A</h3>
+        <div class="qa-list">
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How does GDMA differ from CPU-driven memory copy?</div><div class="qa-a">CPU copy uses load/store instructions — every byte occupies CPU pipeline slots, pollutes caches, and burns power. GDMA is an autonomous AHB master: you program 3 registers (src, dst, count) and it independently issues burst transactions. CPU is free to do other work or enter low power state. GDMA also achieves higher bus utilization by using burst transfers.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How did you implement the scoreboard for GDMA?</div><div class="qa-a">I connected the AHB master monitor to the scoreboard via analysis port. The scoreboard has a shadow memory model. When it sees a read transaction at an address in the source range, it records the data. When it sees a write transaction to the destination range, it computes the expected data (src_data[dst_offset - dst_base]) and compares. Any mismatch is flagged as an error. At the end of simulation the pass/fail count is reported.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">What's an AHB burst and why does it matter for DMA?</div><div class="qa-a">AHB burst is a sequence of transactions sharing one address phase and multiple data phases (INCR4=4 beats, INCR8=8 beats, INCR16=16 beats). Bursts improve bus efficiency — the arbiter grants the bus once and DMA pushes multiple words without re-arbitrating. Higher burst length = higher throughput. WRAP bursts stay within a cache line. GDMA verification checks that the burst type matches the programmed configuration.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How did you verify no data corruption happens with overlapping source and destination?</div><div class="qa-a">My constraint c_nooverlap prevents overlapping regions by design (since GDMA doesn't support memmove semantics). For testing boundary conditions I added a directed test where dst = src + byte_count (adjacent, no overlap) and verified data integrity. Any overlap in single-channel GDMA leads to undefined behavior, so the test plan explicitly marks that as unsupported.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         PROJECT 4 : SoC PLL AND CLOCKS
+    ═══════════════════════════════════════════════════════ -->
+    <div id="p3" class="section">
+
+      <div id="p3-overview" class="section-pane active">
+        <div class="overview-card" style="border-top-color:#f59e0b">
+          <h2>⏱ SoC PLL &amp; Clocks Verification</h2>
+          <div class="meta">
+            <span class="meta-item">🏢 Allied Vision</span>
+            <span class="meta-item">🎯 Clock Architecture</span>
+            <span class="meta-item">🔮 SVA Assertions</span>
+          </div>
+          <p>Every IP on the SoC depends on clean, correctly-gated clocks. This project verified PLL configurability across all frequencies, clock tree distribution to all IPs, and the safety of the clock programming sequence.</p>
+          <ul>
+            <li>Tested all divider combinations: N (multiplier), M (pre-divider), P (post-divider).</li>
+            <li>Verified Xtal bypass mode and PLL mode switchover.</li>
+            <li>Written SVA assertions to enforce clock enable sequencing rules.</li>
+            <li>Implemented clock frequency checker using real-time period measurement.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="p3-checker" class="section-pane" style="display:none">
+        <h3 class="section-title">Clock Frequency Checker &amp; PLL Model</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">pll_checker.sv — Frequency Measurement &amp; Checker</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="cm">// ============================================================
+// PLL Output Frequency Checker
+// Measures actual clock period and validates against
+// expected frequency from N/M/P register programming
+// ============================================================</span>
+<span class="kw">module</span> <span class="ty">pll_checker</span> #(
+  <span class="kw">parameter real</span> XTAL_MHZ     = <span class="num">24.0</span>,  <span class="cm">// Crystal frequency</span>
+  <span class="kw">parameter real</span> TOL_PERCENT  = <span class="num">1.0</span>    <span class="cm">// Allowed tolerance ±%</span>
+) (
+  <span class="kw">input</span> clk_out,           <span class="cm">// PLL output clock to measure</span>
+  <span class="kw">input logic</span> [<span class="num">7:0</span>] pll_n,  <span class="cm">// Multiplier</span>
+  <span class="kw">input logic</span> [<span class="num">3:0</span>] pll_m,  <span class="cm">// Pre-divider</span>
+  <span class="kw">input logic</span> [<span class="num">3:0</span>] pll_p,  <span class="cm">// Post-divider</span>
+  <span class="kw">input logic</span>       bypass, <span class="cm">// 1=Xtal bypass, 0=PLL mode</span>
+  <span class="kw">input logic</span>       pll_lock
+);
+
+  <span class="kw">real</span> measured_period_ns;
+  <span class="kw">real</span> expected_period_ns;
+  <span class="kw">real</span> measured_mhz;
+  <span class="kw">real</span> expected_mhz;
+  <span class="kw">real</span> t_rise_prev;
+  <span class="kw">int</span>  cycle_count;
+
+  <span class="cm">// Compute expected frequency from divider settings</span>
+  <span class="kw">function real</span> <span class="fn">compute_expected_mhz</span>();
+    <span class="kw">real</span> f_vco, f_out;
+    <span class="kw">if</span> (bypass) <span class="kw">return</span> XTAL_MHZ;
+    <span class="kw">if</span> (pll_m == <span class="num">0</span>) <span class="kw">return</span> <span class="num">0.0</span>; <span class="cm">// divide-by-zero guard</span>
+    f_vco = (XTAL_MHZ * pll_n) / pll_m; <span class="cm">// VCO = Xtal * N / M</span>
+    f_out = f_vco / (pll_p + <span class="num">1</span>);         <span class="cm">// Output = VCO / (P+1)</span>
+    <span class="kw">return</span> f_out;
+  <span class="kw">endfunction</span>
+
+  <span class="cm">// Measure clock period on rising edges</span>
+  <span class="kw">initial</span> t_rise_prev = <span class="num">0</span>; cycle_count = <span class="num">0</span>;
+
+  <span class="kw">always</span> @(posedge clk_out) <span class="kw">begin</span>
+    <span class="kw">if</span> (pll_lock) <span class="kw">begin</span>  <span class="cm">// only measure after lock</span>
+      <span class="kw">if</span> (t_rise_prev > <span class="num">0</span>) <span class="kw">begin</span>
+        measured_period_ns = $realtime - t_rise_prev;
+        measured_mhz       = <span class="num">1000.0</span> / measured_period_ns;
+        expected_mhz       = <span class="fn">compute_expected_mhz</span>();
+        expected_period_ns = <span class="num">1000.0</span> / expected_mhz;
+        cycle_count++;
+
+        <span class="cm">// Check after 10 cycles (allow startup transient)</span>
+        <span class="kw">if</span> (cycle_count > <span class="num">10</span>) <span class="kw">begin</span>
+          <span class="kw">real</span> err_pct = <span class="num">100.0</span> *
+            $abs(measured_mhz - expected_mhz) / expected_mhz;
+          <span class="kw">if</span> (err_pct > TOL_PERCENT) <span class="kw">begin</span>
+            $error(<span class="str">"PLL_CHECKER: Freq error %.2f%% | Meas=%.3fMHz Exp=%.3fMHz (N=%0d M=%0d P=%0d)"</span>,
+              err_pct, measured_mhz, expected_mhz, pll_n, pll_m, pll_p);
+          <span class="kw">end else begin</span>
+            <span class="kw">if</span> (cycle_count == <span class="num">11</span>)
+              $display(<span class="str">"PLL_CHECKER ✓ Freq=%.3fMHz (target=%.3fMHz)"</span>,
+                        measured_mhz, expected_mhz);
+          <span class="kw">end</span>
+        <span class="kw">end</span>
+      <span class="kw">end</span>
+      t_rise_prev = $realtime;
+    <span class="kw">end</span>
+  <span class="kw">end</span>
+<span class="kw">endmodule</span>
+
+<span class="cm">// ─── UVM Test: Sweep all PLL configurations ───────────────────</span>
+<span class="kw">class</span> <span class="ty">pll_sweep_test</span> <span class="kw">extends</span> <span class="ty">uvm_test</span>;
+  <span class="pp">`uvm_component_utils(pll_sweep_test)</span>
+
+  <span class="cm">// PLL configuration struct</span>
+  <span class="kw">typedef struct</span> {
+    <span class="kw">logic</span>[<span class="num">7:0</span>] n;
+    <span class="kw">logic</span>[<span class="num">3:0</span>] m, p;
+    <span class="kw">real</span>       expected_mhz;
+  } pll_cfg_t;
+
+  pll_cfg_t cfg_table[] = '{
+    '{ n:<span class="num">50</span>,  m:<span class="num">3</span>, p:<span class="num">0</span>, expected_mhz: <span class="num">400.0</span> }, <span class="cm">// 24*50/3/(0+1)=400</span>
+    '{ n:<span class="num">50</span>,  m:<span class="num">3</span>, p:<span class="num">1</span>, expected_mhz: <span class="num">200.0</span> }, <span class="cm">// 400/2</span>
+    '{ n:<span class="num">50</span>,  m:<span class="num">3</span>, p:<span class="num">3</span>, expected_mhz: <span class="num">100.0</span> }, <span class="cm">// 400/4</span>
+    '{ n:<span class="num">25</span>,  m:<span class="num">3</span>, p:<span class="num">0</span>, expected_mhz: <span class="num">200.0</span> },
+    '{ n:<span class="num">100</span>, m:<span class="num">6</span>, p:<span class="num">0</span>, expected_mhz: <span class="num">400.0</span> }
+  };
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="ty">uvm_phase</span> phase);
+    phase.<span class="fn">raise_objection</span>(this);
+    <span class="kw">foreach</span> (cfg_table[i]) <span class="kw">begin</span>
+      <span class="fn">program_pll</span>(cfg_table[i].n, cfg_table[i].m, cfg_table[i].p);
+      <span class="fn">wait_for_pll_lock</span>(<span class="num">5000</span>);
+      <span class="fn">measure_and_check_clocks</span>(cfg_table[i].expected_mhz);
+      <span class="pp">`uvm_info</span>(<span class="str">"PLL_TEST"</span>, $sformatf(<span class="str">"Config %0d: N=%0d M=%0d P=%0d → %.1f MHz ✓"</span>,
+        i, cfg_table[i].n, cfg_table[i].m, cfg_table[i].p,
+        cfg_table[i].expected_mhz), UVM_NONE)
+    <span class="kw">end</span>
+    phase.<span class="fn">drop_objection</span>(this);
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></pre>
+        </div>
+      </div>
+
+      <div id="p3-assert" class="section-pane" style="display:none">
+        <h3 class="section-title">Clock Sequencing Assertions</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-title">clk_assertions.sv — Clock Sequence SVA</span><span class="code-lang">SystemVerilog</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">module</span> <span class="ty">clk_sva</span> #(
+  <span class="kw">parameter int</span> NUM_IPS = <span class="num">8</span>
+)(
+  <span class="kw">input logic</span>             ref_clk,   rst_n,
+  <span class="kw">input logic</span>             pll_lock,
+  <span class="kw">input logic</span>             pll_enable,
+  <span class="kw">input logic</span> [NUM_IPS-<span class="num">1:0</span>] ip_clk_en,  <span class="cm">// per-IP clock enable</span>
+  <span class="kw">input logic</span> [NUM_IPS-<span class="num">1:0</span>] ip_clk_out, <span class="cm">// actual clock to IPs</span>
+  <span class="kw">input logic</span>             clk_mux_sel, <span class="cm">// 0=xtal 1=PLL</span>
+  <span class="kw">input logic</span>             xtal_clk,
+  <span class="kw">input logic</span>             pll_clk_out
+);
+
+  <span class="cm">// ── A1: PLL must stabilise before being selected as clock source</span>
+  <span class="kw">property</span> <span class="fn">pll_lock_before_mux</span>;
+    @(posedge ref_clk) <span class="kw">disable iff</span>(!rst_n)
+    $rose(clk_mux_sel) |-> pll_lock;
+  <span class="kw">endproperty</span>
+  <span class="fn">A1_PLL_BEFORE_MUX</span>: <span class="kw">assert property</span>(<span class="fn">pll_lock_before_mux</span>)
+    <span class="kw">else</span> $error(<span class="str">"FAIL: Clock mux switched to PLL before lock!"</span>);
+
+  <span class="cm">// ── A2: IP clocks must NOT be enabled before PLL lock (all IPs)</span>
+  <span class="kw">generate</span>
+    <span class="kw">for</span> (genvar ip = <span class="num">0</span>; ip < NUM_IPS; ip++) <span class="kw">begin</span> : ip_clk_chk
+      <span class="kw">property</span> <span class="fn">ip_clk_after_pll</span>;
+        @(posedge ref_clk) <span class="kw">disable iff</span>(!rst_n)
+        $rose(ip_clk_en[ip]) |-> pll_lock;
+      <span class="kw">endproperty</span>
+      <span class="fn">A2_IP_CLK</span>: <span class="kw">assert property</span>(<span class="fn">ip_clk_after_pll</span>)
+        <span class="kw">else</span> $error(<span class="str">"FAIL: IP[%0d] clock enabled before PLL locked!"</span>, ip);
+    <span class="kw">end</span>
+  <span class="kw">endgenerate</span>
+
+  <span class="cm">// ── A3: When IP clock enabled, output clock must be glitch-free</span>
+  <span class="kw">generate</span>
+    <span class="kw">for</span> (genvar ip = <span class="num">0</span>; ip < NUM_IPS; ip++) <span class="kw">begin</span> : ip_clk_fwd
+      <span class="kw">property</span> <span class="fn">ip_clk_forwarded</span>;
+        @(posedge ref_clk) <span class="kw">disable iff</span>(!rst_n)
+        ip_clk_en[ip] && pll_lock |=> ip_clk_out[ip] !== <span class="num">1'bx</span>;
+      <span class="kw">endproperty</span>
+      <span class="fn">A3_CLK_FWD</span>: <span class="kw">assert property</span>(<span class="fn">ip_clk_forwarded</span>)
+        <span class="kw">else</span> $error(<span class="str">"FAIL: IP[%0d] clk_out is X while enabled!"</span>, ip);
+    <span class="kw">end</span>
+  <span class="kw">endgenerate</span>
+
+  <span class="cm">// ── A4: PLL enable deassert → lock must deassert within 2 cycles</span>
+  <span class="kw">property</span> <span class="fn">pll_lock_deasserts</span>;
+    @(posedge ref_clk) <span class="kw">disable iff</span>(!rst_n)
+    $fell(pll_enable) |-> ##[<span class="num">0</span>:<span class="num">2</span>] !pll_lock;
+  <span class="kw">endproperty</span>
+  <span class="fn">A4_PLL_LOCK_CLEARS</span>: <span class="kw">assert property</span>(<span class="fn">pll_lock_deasserts</span>)
+    <span class="kw">else</span> $error(<span class="str">"FAIL: PLL lock stayed high after PLL disabled!"</span>);
+
+  <span class="cm">// ── A5: Glitch check — clock mux output must not have glitches</span>
+  <span class="cm">// (no pulse shorter than half the minimum period)</span>
+  <span class="kw">logic</span> clk_src;
+  <span class="kw">assign</span> clk_src = clk_mux_sel ? pll_clk_out : xtal_clk;
+  <span class="kw">property</span> <span class="fn">no_glitch</span>;
+    <span class="kw">real</span> t_rise;
+    @(posedge clk_src) <span class="kw">disable iff</span>(!rst_n)
+    (<span class="num">1</span>, t_rise = $realtime) |->
+      @(negedge clk_src) ($realtime - t_rise) > <span class="num">1.0</span>; <span class="cm">// >1ns half-period</span>
+  <span class="kw">endproperty</span>
+  <span class="fn">A5_NO_GLITCH</span>: <span class="kw">assert property</span>(<span class="fn">no_glitch</span>)
+    <span class="kw">else</span> $error(<span class="str">"FAIL: Glitch detected on clock mux output!"</span>);
+
+  <span class="cm">// ── Coverage ─────────────────────────────────────────────────</span>
+  <span class="fn">COV_PLL_LOCK</span>:    <span class="kw">cover property</span> (@(posedge ref_clk) $rose(pll_lock));
+  <span class="fn">COV_MUX_TO_PLL</span>: <span class="kw">cover property</span> (@(posedge ref_clk) $rose(clk_mux_sel));
+  <span class="fn">COV_ALL_IP_ON</span>:  <span class="kw">cover property</span> (@(posedge ref_clk) ip_clk_en == '1);
+
+<span class="kw">endmodule</span></pre>
+        </div>
+      </div>
+
+      <div id="p3-qa" class="section-pane" style="display:none">
+        <h3 class="section-title">Interview Q&amp;A</h3>
+        <div class="qa-list">
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">Explain PLL N/M/P dividers and how frequency is calculated.</div><div class="qa-a">PLL has three dividers: M (pre-divider / reference divider), N (feedback multiplier / VCO divider), and P (post-divider / output divider). Formula: f_out = (f_xtal / M) × N / (P+1). Example: Xtal=24MHz, N=50, M=3, P=0 → f_vco=24×50/3=400MHz, f_out=400/(0+1)=400MHz. VCO must stay within its range (e.g. 200–800MHz); that constrains valid N/M combinations.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">What is a clock glitch and how do you detect it in simulation?</div><div class="qa-a">A clock glitch is a spurious pulse narrower than the intended half-period, caused by clock mux switching or combinational logic in the clock path. In simulation I used an SVA property that measures the time between posedge and negedge — if it's below a minimum threshold (e.g. 1ns), the assertion fires. In waveform I also look for X propagation downstream from the glitch.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">Why is clock mux sequencing important and how did you verify it?</div><div class="qa-a">Switching the clock mux from Xtal to PLL before the PLL is locked causes the downstream logic to receive an unstable, variable-frequency clock — this can corrupt flip-flop states and cause functional failures. I verified this with assertion A1: $rose(clk_mux_sel) |-> pll_lock. This means: on any cycle where the mux switches to PLL, pll_lock must already be true. If the RTL has a bug enabling mux early, the assertion fails immediately.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">How did you verify clock connectivity to all IPs?</div><div class="qa-a">I created a connectivity test: for each IP, I enabled only that IP's clock enable bit, waited a small number of cycles, and checked that ip_clk_out[ip] was toggling. I also verified that IPs with their clock disabled had a static output (no toggling). This catches routing bugs where the wrong clock enable controls the wrong IP, or where the clock tree has a broken branch.</div></div>
+          <div class="qa-item"><div class="qa-q" onclick="toggleQA(this)">What is Xtal bypass mode and when is it used?</div><div class="qa-a">Xtal bypass mode routes the crystal oscillator clock directly to the system clock bus, bypassing the PLL. It's used during early bring-up when you want to run at a known, stable (but low) frequency without depending on PLL functionality. Also used during PLL configuration changes — you switch to Xtal, reprogram PLL dividers, wait for re-lock, then switch back. My tests verified both the bypass→PLL and PLL→bypass switchovers.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+// Project data
+const projects = [
+  {
+    id: 'p0', label: 'Boot Sequence',
+    panes: [
+      { id: 'p0-overview', label: '📋 Overview' },
+      { id: 'p0-env',      label: '🏗 UVM Env' },
+      { id: 'p0-test',     label: '🧪 Test Cases' },
+      { id: 'p0-assert',   label: '⚡ Assertions' },
+      { id: 'p0-qa',       label: '❓ Interview Q&A' }
+    ]
+  },
+  {
+    id: 'p1', label: 'QSPI Verification',
+    panes: [
+      { id: 'p1-overview',    label: '📋 Overview' },
+      { id: 'p1-agent',       label: '🔌 Agent + Driver' },
+      { id: 'p1-scoreboard',  label: '📊 Scoreboard' },
+      { id: 'p1-qa',          label: '❓ Interview Q&A' }
+    ]
+  },
+  {
+    id: 'p2', label: 'GDMA Verification',
+    panes: [
+      { id: 'p2-overview', label: '📋 Overview' },
+      { id: 'p2-env',      label: '🏗 UVM Env' },
+      { id: 'p2-c',        label: '🖥 C Tests' },
+      { id: 'p2-qa',       label: '❓ Interview Q&A' }
+    ]
+  },
+  {
+    id: 'p3', label: 'SoC PLL & Clocks',
+    panes: [
+      { id: 'p3-overview', label: '📋 Overview' },
+      { id: 'p3-checker',  label: '🔬 Freq Checker' },
+      { id: 'p3-assert',   label: '⚡ Clock SVA' },
+      { id: 'p3-qa',       label: '❓ Interview Q&A' }
+    ]
+  }
+];
+
+let currentProject = 0;
+let currentPane = {};
+
+function buildSidebar(projIdx) {
+  const sidebar = document.getElementById('sidebar');
+  const proj = projects[projIdx];
+  sidebar.innerHTML = '';
+  proj.panes.forEach((pane, i) => {
+    const div = document.createElement('div');
+    div.className = 'sidebar-item' + (i === 0 ? ' active' : '');
+    div.innerHTML = pane.label;
+    div.onclick = () => switchPane(projIdx, pane.id, div);
+    sidebar.appendChild(div);
+  });
+}
+
+function switchPane(projIdx, paneId, el) {
+  // hide all panes in this project
+  const proj = projects[projIdx];
+  proj.panes.forEach(p => {
+    const el = document.getElementById(p.id);
+    if (el) el.style.display = 'none';
+  });
+  // show target
+  const target = document.getElementById(paneId);
+  if (target) target.style.display = 'block';
+  // update sidebar active
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function switchProject(idx) {
+  // hide all projects
+  projects.forEach((p, i) => {
+    const el = document.getElementById(p.id);
+    if (el) el.classList.remove('active');
+  });
+  // show selected
+  const target = document.getElementById(projects[idx].id);
+  if (target) target.classList.add('active');
+  // update tab styles
+  document.querySelectorAll('.proj-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === idx);
+  });
+  currentProject = idx;
+  buildSidebar(idx);
+  // reset to first pane
+  const firstPane = projects[idx].panes[0];
+  switchPane(idx, firstPane.id, document.querySelector('.sidebar-item'));
+}
+
+function toggleQA(el) {
+  el.parentElement.classList.toggle('open');
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copied!';
+    btn.style.color = 'var(--accent3)';
+    setTimeout(() => { btn.textContent = 'copy'; btn.style.color = ''; }, 1500);
+  });
+}
+
+// Init
+buildSidebar(0);
+</script>
+</body>
+</html>
